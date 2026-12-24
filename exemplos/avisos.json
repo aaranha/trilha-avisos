@@ -1,0 +1,8 @@
+[
+  {"origem":"inss_demo","referencia":"caso_A","id_aviso":"m3","instante":"2025-03-04T15:30:00-03:00","tipo":"exigencia"},
+  {"origem":"inss_demo","referencia":"caso_A","id_aviso":"m1","instante":"2025-03-04T08:00:00-03:00","tipo":"exigencia"},
+  {"origem":"inss_demo","referencia":"caso_A","id_aviso":"m2","instante":"2025-03-04T11:00:00-03:00","tipo":"em_analise"},
+  {"origem":"inss_demo","referencia":"caso_A","id_aviso":"m2","instante":"2025-03-04T14:00:00Z","tipo":"em_analise"},
+  {"origem":"djen_demo","referencia":"caso_B","id_aviso":"m1","instante":"2025-03-05T10:00:00Z","tipo":"publicacao","prazo_informado":"2025-03-20"},
+  {"origem":"djen_demo","id_aviso":"m4","instante":"2025-03-05T12:00:00Z","tipo":"intimacao"}
+]
