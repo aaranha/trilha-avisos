@@ -8,7 +8,8 @@ que já tenha havido outra no mesmo dia. As ambiguidades ficam disponíveis para
 
 ## Experimente em um minuto
 
-Extraia os arquivos e abra um terminal na pasta que contém este README.
+Abra o repositório clonado ou extraia a distribuição de código-fonte.
+Abra um terminal na pasta que contém este README e a pasta exemplos.
 No Windows, se necessário, substitua `python` por `py -3.12`.
 
 ```sh
@@ -20,7 +21,10 @@ O exemplo fictício contém seis entradas. Quatro eventos formam dois histórico
 um reenvio é contado à parte e uma intimação sem referência fica retida.
 Para usar em outro projeto, instale com `python -m pip install .` em um ambiente
 virtual. A construção a partir do código requer setuptools 77 ou posterior.
-Também é possível instalar um arquivo wheel local com pip.
+Também é possível instalar um arquivo wheel local com pip. O wheel contém a biblioteca
+e a licença. Para rodar os testes e a demonstração acima, use o código-fonte.
+Com apenas a biblioteca instalada, teste uma lista vazia no terminal com o comando
+`echo [] | python -m trilha_avisos -` em um ambiente com entrada UTF-8.
 
 ## Uso em Python
 
@@ -65,7 +69,8 @@ definição de instante em toda a origem. Não substitua o instante original pel
 O leitor rejeita campos extras, chaves repetidas, datas inválidas, horas sem fuso e
 o deslocamento desconhecido `-00:00`. Qualquer registro inválido interrompe o lote
 com `ValueError`. No terminal, use `-` para ler da entrada padrão. O limite do
-terminal é 8 MiB. Erros de leitura e validação encerram o comando com código 2.
+terminal é 8 MiB. A função `ler_lote` não aplica esse limite. Em integrações,
+limite o tamanho antes de carregar dados em memória e separe os lotes por contexto. Erros de leitura e validação encerram o comando com código 2.
 
 ## Como interpretar os resultados
 
@@ -94,7 +99,9 @@ reenvios e eventos retidos.
   A validação de formato não anonimiza dados. Não use nomes, números de documentos,
   processos reais, mensagens, links ou anexos em exemplos, relatórios de erro ou testes.
 - O terminal exibe somente contagens. A API em Python conserva os metadados recebidos
-  para revisão. Restrinja o acesso aos resultados e não registre objetos completos.
+  para revisão. Restrinja o acesso aos resultados. A representação de um aviso oculta
+  seus campos, mas serializadores como `dataclasses.asdict` ainda os incluem. Use apenas
+  `resultado.resumo()` em relatórios que precisem somente de contagens.
 - Uma data explícita pertence ao aviso. A biblioteca não calcula vencimentos, interpreta
   efeitos jurídicos, acessa portais, verifica cumprimento nem encerra tarefas.
 
