@@ -1,0 +1,5 @@
+include CONTRIBUTING.md
+include exemplos/avisos.json
+include tests/__init__.py
+include tests/test_triagem.py
+include tests/test_distribuicao.py
