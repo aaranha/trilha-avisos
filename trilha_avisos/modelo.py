@@ -37,10 +37,10 @@ class Aviso:
 
     origem: str = field(repr=False)
     id_aviso: str = field(repr=False)
-    instante: datetime
-    tipo: Tipo
+    instante: datetime = field(repr=False)
+    tipo: Tipo = field(repr=False)
     referencia: str | None = field(default=None, repr=False)
-    prazo_informado: date | None = None
+    prazo_informado: date | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         _validar_chave(self.origem)

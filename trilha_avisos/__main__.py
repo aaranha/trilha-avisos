@@ -10,8 +10,14 @@ from . import ler_lote, organizar
 LIMITE = 8 * 1024 * 1024
 
 
+class _Argumentos(argparse.ArgumentParser):
+    def error(self, message: str):
+        # O texto padrão pode reproduzir um caminho ou um argumento privado.
+        self.exit(2, "Argumentos inválidos. Use --help para consultar a sintaxe.\n")
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _Argumentos(description=__doc__)
     parser.add_argument("arquivo", help="Arquivo JSON UTF-8 ou - para entrada padrão.")
     args = parser.parse_args()
     try:
