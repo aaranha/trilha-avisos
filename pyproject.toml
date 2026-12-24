@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trilha-avisos"
+version = "0.1.0"
+description = "Históricos de avisos administrativos e judiciais com triagem de ambiguidades"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[tool.setuptools]
+packages = ["trilha_avisos"]
+
+[tool.setuptools.package-data]
+trilha_avisos = ["py.typed"]
